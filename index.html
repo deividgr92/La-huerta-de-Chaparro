@@ -73,7 +73,18 @@
       content: "";
       pointer-events: none;
     }
-    .hero-inner { position: relative; z-index: 1; max-width: 790px; }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      max-width: 1120px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+      align-items: center;
+      gap: 34px;
+    }
+    .hero-copy-block { max-width: 720px; }
+    .hero-art { margin: 0; }
+    .hero-art svg { display: block; width: 100%; height: auto; }
     .eyebrow {
       margin: 0 0 16px;
       color: var(--green);
@@ -125,6 +136,12 @@
     .frost-panel { border-color: #e8d8ae; background: #fff8e9; }
     .frost-panel .eyebrow { color: #91641c; }
     .frost-panel strong { color: #5e451a; }
+    .growth-gallery { padding-top: 62px; }
+    .growth-gallery h2 { margin: 0 0 20px; font-family: var(--serif); font-size: 28px; font-weight: 500; }
+    .growth-images { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .growth-card { overflow: hidden; padding: 14px; text-align: center; }
+    .growth-card svg { display: block; width: 100%; height: 148px; margin-bottom: 9px; }
+    .growth-card figcaption { color: var(--green); font-size: 13px; font-weight: 750; }
 
     .section { padding-top: 86px; scroll-margin-top: 24px; }
     .section-heading { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 26px; }
@@ -208,7 +225,10 @@
       .topbar { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 14px; }
       nav { gap: 14px 18px; }
       .intro-grid, .seed-grid { grid-template-columns: 1fr; }
+      .hero-inner { grid-template-columns: 1fr; gap: 20px; }
+      .hero-art { width: min(100%, 420px); justify-self: center; }
       .materials { grid-template-columns: repeat(2, 1fr); }
+      .growth-images { gap: 10px; }
       .step { grid-template-columns: 48px 1fr; gap: 10px 14px; padding: 20px; }
       .step > p { grid-column: 2; }
       .care-grid { grid-template-columns: 1fr; }
@@ -218,6 +238,9 @@
       .wrap { width: min(100% - 30px, 1120px); }
       .hero { padding: 49px 0 44px; }
       .hero::after { right: -260px; }
+      .growth-images { grid-template-columns: 1fr; }
+      .growth-card { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 12px; text-align: left; }
+      .growth-card svg { height: 92px; margin: 0; }
       .section-heading { align-items: start; }
       .materials, .varieties, .faq { grid-template-columns: 1fr; }
       .material { min-height: auto; }
@@ -257,14 +280,51 @@
 
   <section class="hero" id="inicio">
     <div class="wrap hero-inner">
-      <p class="eyebrow">Una guía de temporada · Guadalajara</p>
-      <h1>De una semilla a tu primer tomate.</h1>
-      <p class="hero-copy">Un paso a paso sencillo para empezar en casa, trasplantar cuando pase el frío y acompañar tus tomateras durante el verano alcarreño.</p>
-      <div class="hero-actions">
-        <a class="button" href="#calendario">Ver el calendario</a>
-        <a class="button secondary" href="#materiales">Qué necesitas</a>
+      <div class="hero-copy-block">
+        <p class="eyebrow">Una guía de temporada · Guadalajara</p>
+        <h1>De una semilla a tu primer tomate.</h1>
+        <p class="hero-copy">Un paso a paso sencillo para empezar en casa, trasplantar cuando pase el frío y acompañar tus tomateras durante el verano alcarreño.</p>
+        <div class="hero-actions">
+          <a class="button" href="#calendario">Ver el calendario</a>
+          <a class="button secondary" href="#materiales">Qué necesitas</a>
+        </div>
+        <p class="hero-note">La fecha exacta cambia con la altitud, la orientación y el tiempo de cada año.</p>
       </div>
-      <p class="hero-note">La fecha exacta cambia con la altitud, la orientación y el tiempo de cada año.</p>
+      <figure class="hero-art">
+        <svg viewBox="0 0 500 430" role="img" aria-labelledby="hero-tomato-title hero-tomato-desc">
+          <title id="hero-tomato-title">Tomatera ilustrada con frutos maduros</title>
+          <desc id="hero-tomato-desc">Una planta de tomate crece en una maceta de barro bajo el sol.</desc>
+          <circle cx="256" cy="209" r="177" fill="#f4f0df"/>
+          <circle cx="370" cy="95" r="37" fill="#e9bd68"/>
+          <path d="M111 337Q201 296 286 326T431 321" fill="none" stroke="#a9bf9a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M256 318Q244 236 261 169Q270 127 257 90" fill="none" stroke="#39724b" stroke-width="11" stroke-linecap="round"/>
+          <path d="M260 230Q208 207 180 168M260 198Q315 185 346 144M257 274Q208 262 166 228M263 267Q321 255 362 218" fill="none" stroke="#39724b" stroke-width="8" stroke-linecap="round"/>
+          <g fill="#76a267" stroke="#39724b" stroke-width="3">
+            <path d="M180 168Q139 133 112 155Q129 200 182 181Z"/>
+            <path d="M180 168Q190 120 222 116Q235 161 188 181Z"/>
+            <path d="M344 145Q358 97 392 103Q398 147 350 157Z"/>
+            <path d="M346 145Q302 117 285 144Q310 178 352 157Z"/>
+            <path d="M166 228Q126 203 102 230Q126 266 171 242Z"/>
+            <path d="M166 229Q180 191 210 191Q222 231 174 245Z"/>
+            <path d="M361 218Q376 177 405 185Q412 224 367 233Z"/>
+            <path d="M360 218Q326 195 305 218Q328 251 369 233Z"/>
+          </g>
+          <g fill="#d75b43" stroke="#b74734" stroke-width="3">
+            <circle cx="206" cy="218" r="28"/>
+            <circle cx="322" cy="187" r="30"/>
+            <circle cx="299" cy="278" r="33"/>
+          </g>
+          <g fill="#39724b">
+            <path d="M206 190l-5-13 11 9 10-10-2 15 13 4-15 4-8 11-2-13-13-3z"/>
+            <path d="M322 157l-5-13 12 9 10-10-2 15 13 4-15 4-8 11-2-13-13-3z"/>
+            <path d="M299 245l-6-13 13 9 11-11-3 16 14 5-16 3-8 12-3-14-13-3z"/>
+          </g>
+          <path d="M209 319L303 319L291 394Q256 408 220 394Z" fill="#bf7653"/>
+          <path d="M203 321Q257 304 310 321L306 341Q257 354 206 340Z" fill="#d28b62"/>
+          <path d="M224 354Q254 369 286 354" fill="none" stroke="#e9b88d" stroke-width="5" stroke-linecap="round"/>
+          <path d="M153 358l-17 8m213 20 18 5M171 106l-12-12m75-30-3-18m159 65 12-13" fill="none" stroke="#39724b" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </figure>
     </div>
   </section>
 
@@ -282,6 +342,49 @@
       </aside>
     </div>
     <aside class="callout"><strong>Si tu huerto está en una zona baja:</strong> comprueba si el bancal se encharca o permanece saturado después de llover; las raíces del tomate necesitan un suelo aireado. Si el agua se acumula, busca la parte más alta del terreno o forma un caballón elevado. Las zonas bajas pueden retener aire frío: trasplanta solo cuando haya pasado el riesgo de helada local. Ajusta el riego a la humedad real del suelo.</aside>
+
+    <section class="growth-gallery" aria-labelledby="growth-gallery-title">
+      <h2 id="growth-gallery-title">El viaje del tomate</h2>
+      <div class="growth-images">
+        <figure class="card growth-card">
+          <svg viewBox="0 0 180 140" role="img" aria-labelledby="seed-image-title">
+            <title id="seed-image-title">Semilla bajo la tierra</title>
+            <path d="M18 91Q89 82 162 91V128H18Z" fill="#dec9a0"/>
+            <path d="M18 91Q89 82 162 91" fill="none" stroke="#a88758" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="91" cy="104" rx="12" ry="8" transform="rotate(-28 91 104)" fill="#9a7049"/>
+            <path d="M93 107Q83 116 88 126M93 108Q103 116 101 124" fill="none" stroke="#e8dfc8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M90 94Q89 79 97 70" fill="none" stroke="#4c8050" stroke-width="4" stroke-linecap="round"/>
+            <path d="M96 73Q81 58 73 68Q78 82 94 78M97 72Q102 55 114 59Q116 74 99 78" fill="#83a767" stroke="#4c8050" stroke-width="2"/>
+            <circle cx="42" cy="111" r="3" fill="#b99a68"/><circle cx="138" cy="101" r="3" fill="#b99a68"/>
+          </svg>
+          <figcaption>La semilla despierta</figcaption>
+        </figure>
+        <figure class="card growth-card">
+          <svg viewBox="0 0 180 140" role="img" aria-labelledby="sprout-image-title">
+            <title id="sprout-image-title">Plántula de tomate con hojas nuevas</title>
+            <path d="M24 112Q89 101 156 112V130H24Z" fill="#dec9a0"/>
+            <path d="M90 111Q88 78 91 48" fill="none" stroke="#477b4a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M91 79Q72 72 62 58M91 68Q110 59 119 44" fill="none" stroke="#477b4a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M62 58Q40 42 36 56Q43 73 68 65M62 58Q67 37 83 39Q86 57 68 65" fill="#8fb274" stroke="#477b4a" stroke-width="2"/>
+            <path d="M119 44Q124 24 140 28Q144 45 124 51M119 44Q99 32 94 45Q103 59 122 51" fill="#8fb274" stroke="#477b4a" stroke-width="2"/>
+            <path d="M91 110Q77 120 82 130M91 110Q103 120 99 130" fill="none" stroke="#a9875b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Crece la plántula</figcaption>
+        </figure>
+        <figure class="card growth-card">
+          <svg viewBox="0 0 180 140" role="img" aria-labelledby="harvest-image-title">
+            <title id="harvest-image-title">Tomates maduros listos para cosechar</title>
+            <path d="M36 78Q90 103 144 78L133 126Q90 140 47 126Z" fill="#bd7651"/>
+            <path d="M36 78Q90 98 144 78L141 91Q90 112 39 91Z" fill="#d29168"/>
+            <path d="M52 75Q48 49 69 39Q92 36 99 57Q105 80 82 88Q59 88 52 75Z" fill="#d95a43"/>
+            <path d="M89 70Q87 40 111 32Q135 35 137 57Q137 81 112 84Q95 82 89 70Z" fill="#c94d3a"/>
+            <path d="M70 39l-3-10 9 7 9-8-2 12 12 4-13 3-7 9-2-11-12-3zM111 32l-3-10 9 7 9-8-2 12 12 4-13 3-7 9-2-11-12-3z" fill="#477b4a"/>
+            <path d="M63 55Q69 48 76 54M103 49Q110 42 118 48" fill="none" stroke="#ee9b7b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Y llega la cosecha</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="section" id="materiales">
       <div class="section-heading">
